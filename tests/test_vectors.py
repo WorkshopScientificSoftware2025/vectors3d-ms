@@ -1,5 +1,9 @@
+from __future__ import annotations
+
 import pytest
-from vectors3d_ms.vectors import Vector3D, dot, cross
+
+from vectors3d_ms.vectors import Vector3D, cross, dot
+
 
 class TestVector3D:
     def test_init_with_values(self):
@@ -19,7 +23,7 @@ class TestVector3D:
     def test_add_invalid_type(self):
         v = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            v + "invalid"
+            v + "invalid"  # type: ignore[operator]
 
     def test_sub_vectors(self):
         v1 = Vector3D(4.0, 5.0, 6.0)
@@ -32,7 +36,7 @@ class TestVector3D:
     def test_sub_invalid_type(self):
         v = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            v - 5
+            v - 5  # type: ignore[operator]
 
     def test_mul_scalar(self):
         v = Vector3D(1.0, 2.0, 3.0)
@@ -51,7 +55,7 @@ class TestVector3D:
     def test_mul_invalid_type(self):
         v = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            v * "invalid"
+            v * "invalid"  # type: ignore[operator]
 
     def test_truediv_scalar(self):
         v = Vector3D(2.0, 4.0, 6.0)
@@ -75,7 +79,7 @@ class TestVector3D:
     def test_truediv_invalid_type(self):
         v = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            v / "invalid"
+            v / "invalid"  # type: ignore[operator]
 
 
 class TestDotProduct:
@@ -94,7 +98,7 @@ class TestDotProduct:
     def test_dot_product_invalid_type(self):
         v1 = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            dot(v1, "invalid")
+            dot(v1, "invalid")  # type: ignore[arg-type]
 
 
 class TestCrossProduct:
@@ -111,7 +115,7 @@ class TestCrossProduct:
         v2 = Vector3D(4.0, 5.0, 6.0)
         result = cross(v1, v2)
         assert result.x == -3.0  # 2*6 - 3*5
-        assert result.y == 6.0   # 3*4 - 1*6
+        assert result.y == 6.0  # 3*4 - 1*6
         assert result.z == -3.0  # 1*5 - 2*4
 
     def test_cross_product_parallel_vectors(self):
@@ -125,4 +129,4 @@ class TestCrossProduct:
     def test_cross_product_invalid_type(self):
         v1 = Vector3D(1.0, 2.0, 3.0)
         with pytest.raises(TypeError):
-            cross(v1, 42)
+            cross(v1, 42)  # type: ignore[arg-type]
